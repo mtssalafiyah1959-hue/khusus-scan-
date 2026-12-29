@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scan QR — Input Nilai</title>
+<title>📷 Scan QR — Input Nilai</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
@@ -35,22 +35,22 @@ body{
   100%{transform:translate(20px,-15px) scale(1.06)}
 }
 
-.container{max-width:1200px;margin:0 auto;padding:24px 20px 60px;position:relative;z-index:1}
-h1{font-size:22px;font-weight:800;margin-bottom:6px;color:#fff;letter-spacing:.3px;text-shadow:0 2px 16px rgba(124,58,237,.5)}
+.container{max-width:720px;margin:0 auto;padding:20px 16px 60px;position:relative;z-index:1}
+h1{font-size:20px;font-weight:800;margin-bottom:6px;color:#fff;letter-spacing:.3px;text-shadow:0 2px 16px rgba(124,58,237,.5)}
 .sync-status{font-size:12px;color:rgba(255,255,255,.85);margin-bottom:16px;display:flex;align-items:center;gap:6px}
 .sync-status .dot{width:9px;height:9px;border-radius:50%;background:#9ca3af;display:inline-block;box-shadow:0 0 10px currentColor}
 .sync-status.online .dot{background:#34d399;color:#34d399}
 .sync-status.offline .dot{background:#f87171;color:#f87171}
 
-.panel{padding:20px;margin-bottom:18px;
+.panel{padding:20px;margin-bottom:16px;
   background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 100%);
   backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
   border:1px solid rgba(255,255,255,.24);border-radius:20px;
   box-shadow:0 12px 40px rgba(2,8,32,.35), inset 0 1px 0 rgba(255,255,255,.45)}
 .panel h2{font-size:16px;font-weight:800;margin-bottom:14px;color:#fff;letter-spacing:.3px;text-shadow:0 1px 10px rgba(124,58,237,.4)}
 
-.btn{padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;transition:all .25s;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
-.btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px);box-shadow:0 8px 20px rgba(2,8,32,.3), inset 0 1px 0 rgba(255,255,255,.4)}
+.btn{padding:10px 16px;border:1px solid rgba(255,255,255,.3);border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;transition:all .25s;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap;min-height:44px}
+.btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btn-primary{background:linear-gradient(135deg,rgba(59,130,246,.85) 0%,rgba(37,99,235,.75) 100%);border-color:rgba(147,197,253,.6)}
@@ -60,19 +60,31 @@ h1{font-size:22px;font-weight:800;margin-bottom:6px;color:#fff;letter-spacing:.3
 .btn-danger{background:linear-gradient(135deg,rgba(239,68,68,.85) 0%,rgba(220,38,38,.75) 100%);border-color:rgba(252,165,165,.6)}
 .btn-danger:hover{background:linear-gradient(135deg,rgba(239,68,68,1) 0%,rgba(220,38,38,.9) 100%)}
 
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 label{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);display:block;margin-bottom:5px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:12px;font-size:14px;font-family:inherit;background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px);min-height:42px}
+input,select{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:12px;font-size:14px;font-family:inherit;background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px);min-height:44px}
 input::placeholder{color:rgba(255,255,255,.5)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(147,197,253,.8);box-shadow:0 0 0 3px rgba(59,130,246,.25);background:rgba(255,255,255,.16)}
+input:focus,select:focus{outline:none;border-color:rgba(147,197,253,.8);box-shadow:0 0 0 3px rgba(59,130,246,.25);background:rgba(255,255,255,.16)}
 input[readonly]{background:rgba(255,255,255,.05);color:rgba(255,255,255,.6)}
 select option{background:#1a1040;color:#fff}
-input[type=number]{color-scheme:dark}
 .form-group{margin-bottom:12px}
 .error-msg{color:#fca5a5;font-size:12px;margin-top:4px;display:none}
-.has-error .error-msg{display:block}
+.error-msg.show{display:block}
 
 .info-box{background:rgba(245,158,11,.2);border:1px solid rgba(253,230,138,.5);border-left:4px solid rgba(245,158,11,.9);padding:10px 14px;border-radius:12px;font-size:13px;color:#fef3c7;margin-bottom:12px;backdrop-filter:blur(10px)}
+.scan-cam-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.scan-cam-status{font-size:12px;color:rgba(255,255,255,.75);text-align:center}
+#qrReader{width:100%;max-width:420px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.25)}
+.scan-box{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.scan-box input{flex:1;min-width:180px;font-family:monospace;letter-spacing:1px}
+.scan-result{padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:13px;font-weight:700;display:none;backdrop-filter:blur(10px)}
+.scan-result.show{display:block;animation:fadeIn .3s ease}
+.scan-result.ok{background:rgba(16,185,129,.25);border:1px solid rgba(110,231,183,.5);color:#a7f3d0}
+.scan-result.err{background:rgba(239,68,68,.25);border:1px solid rgba(252,165,165,.5);color:#fecaca}
+.scan-result.warn{background:rgba(245,158,11,.25);border:1px solid rgba(253,230,138,.5);color:#fde68a}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.scan-session-info{background:rgba(59,130,246,.22);border:1px solid rgba(147,197,253,.4);border-radius:12px;padding:8px 12px;font-size:12px;color:#dbeafe;margin-bottom:10px;display:none;backdrop-filter:blur(10px)}
+.scan-session-info.show{display:block}
 
 .modal-overlay{position:fixed;inset:0;background:rgba(5,8,24,.6);backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:center;z-index:1000;opacity:0;visibility:hidden;transition:.25s;padding:20px}
 .modal-overlay.show{opacity:1;visibility:visible}
@@ -87,49 +99,25 @@ input[type=number]{color-scheme:dark}
 .modal-header h3{font-size:15px;font-weight:800;color:#fff}
 .modal-close{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:15px;cursor:pointer;color:#fff;width:34px;height:34px;border-radius:50%;transition:.2s}
 .modal-close:hover{background:rgba(255,255,255,.25);transform:rotate(90deg)}
-.modal-body{padding:18px;overflow-y:auto;flex:1;color:#fff;-webkit-overflow-scrolling:touch}
+.modal-body{padding:18px;overflow-y:auto;flex:1;color:#fff}
 .modal-footer{padding:12px 18px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.2);flex-wrap:wrap}
 
 .toast{position:fixed;top:20px;right:20px;padding:12px 18px;border-radius:14px;z-index:6000;display:none;max-width:340px;font-size:13px;font-weight:700;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(20px)}
 
-.scan-box{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.scan-box input{flex:1;min-width:180px;font-family:monospace;letter-spacing:1px}
-.scan-result{padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:13px;font-weight:700;display:none;backdrop-filter:blur(10px)}
-.scan-result.show{display:block;animation:fadeIn .3s ease}
-.scan-result.ok{background:rgba(16,185,129,.25);border:1px solid rgba(110,231,183,.5);color:#a7f3d0}
-.scan-result.err{background:rgba(239,68,68,.25);border:1px solid rgba(252,165,165,.5);color:#fecaca}
-.scan-result.warn{background:rgba(245,158,11,.25);border:1px solid rgba(253,230,138,.5);color:#fde68a}
-
-#qrReader{width:100%;max-width:420px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.25)}
-.scan-cam-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.scan-cam-status{font-size:12px;color:rgba(255,255,255,.75);text-align:center}
-.scan-value-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
-.scan-value-pick .form-group{flex:1;min-width:180px;margin-bottom:0}
-.scan-session-info{background:rgba(59,130,246,.22);border:1px solid rgba(147,197,253,.4);border-radius:12px;padding:8px 12px;font-size:12px;color:#dbeafe;margin-bottom:10px;display:none;backdrop-filter:blur(10px)}
-.scan-session-info.show{display:block}
-
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
 @media(max-width:640px){
-  .container{padding:12px 10px 60px}
-  h1{font-size:16px;margin-bottom:4px}
-  .panel{padding:14px;border-radius:14px;margin-bottom:14px}
-  .panel h2{font-size:14px;margin-bottom:10px}
-  .btn{padding:11px 14px;font-size:13px;min-height:44px;border-radius:12px}
-  input,select,textarea{font-size:16px;padding:12px 12px;min-height:48px}
+  .container{padding:14px 12px 60px}
+  h1{font-size:17px}
+  .panel{padding:16px;border-radius:16px}
+  .btn{min-height:44px;font-size:13px}
+  input,select{font-size:16px;min-height:48px}
+  .scan-box{flex-direction:column}
+  .scan-box input{width:100%}
+  .scan-box .btn{width:100%}
+  #qrReader{max-width:100%}
   .modal-overlay{padding:0;align-items:flex-end}
   .modal-box{max-width:100%;width:100%;max-height:92vh;border-radius:20px 20px 0 0;border-bottom:none}
-  .modal-header{padding:16px}
-  .modal-body{padding:16px}
-  .modal-footer{padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .modal-footer .btn{flex:1}
   .toast{left:12px;right:12px;top:12px;max-width:none;text-align:center}
-  #qrReader{max-width:100%;border-radius:12px}
-  .scan-box{flex-direction:column}
-  .scan-box input{width:100%;min-width:0}
-  .scan-box .btn{width:100%}
-  .scan-value-pick{flex-direction:column;align-items:stretch}
-  .scan-value-pick .form-group{width:100%}
 }
 </style>
 </head>
@@ -144,15 +132,14 @@ input[type=number]{color-scheme:dark}
 <div class="sync-status" id="syncStatus"><span class="dot"></span><span id="syncText">Menghubungkan ke Firebase...</span></div>
 
 <div class="panel">
+<h2>📷 Scan QR Kamera — Input Nilai</h2>
+<div class="info-box">Pilih <strong>Nama Nilai</strong> yang sudah terdaftar, lalu scan QR pengguna dengan kamera. Setelah scan berhasil, muncul form untuk mengisi nilai. Data langsung tersinkron ke Firebase.</div>
 
-<div class="scan-value-pick">
 <div class="form-group">
-<label for="scanNilaiHeaderSelect">Pilih Nama Nilai (terdaftar di Panel Nilai)</label>
+<label for="scanNilaiHeaderSelect">Pilih Nama Nilai</label>
 <select id="scanNilaiHeaderSelect" onchange="onScanHeaderChange()">
-<option value="">-- Belum ada nama nilai, tambahkan di Panel Nilai --</option>
+<option value="">-- Memuat daftar nilai... --</option>
 </select>
-</div>
-<button type="button" class="btn" onclick="refreshScanNilaiHeaderOptions()">🔄 Refresh Daftar Nilai</button>
 </div>
 
 <div class="scan-session-info" id="scanSessionInfo"></div>
@@ -160,7 +147,7 @@ input[type=number]{color-scheme:dark}
 <div class="scan-cam-wrap">
 <div id="qrReader"></div>
 <div class="scan-cam-status" id="scanCamStatus">Kamera belum aktif.</div>
-<div class="toolbar" style="justify-content:center;margin-bottom:0">
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
 <button type="button" class="btn btn-add" id="startCamBtn" onclick="startScanKamera()">📷 Mulai Kamera</button>
 <button type="button" class="btn btn-danger" id="stopCamBtn" onclick="stopScanKamera()" disabled>⏹ Stop Kamera</button>
 </div>
@@ -176,10 +163,12 @@ input[type=number]{color-scheme:dark}
 
 <div id="scanNilaiResult" class="scan-result"></div>
 </div>
+</div>
 
+<!-- Modal Input Nilai -->
 <div class="modal-overlay" id="inputNilaiScanModal">
 <div class="modal-box">
-<div class="modal-header"><h3>📝 Input Nilai dari Scan</h3><button type="button" class="modal-close" onclick="closeInputNilaiScanModal()">✕</button></div>
+<div class="modal-header"><h3>📝 Input Nilai</h3><button type="button" class="modal-close" onclick="closeInputNilaiScanModal()">✕</button></div>
 <div class="modal-body">
 <div class="info-box"><strong id="scanModalNama">-</strong><br><span id="scanModalKelas" style="font-size:12px">-</span></div>
 <div class="form-group"><label for="scanModalNilaiLabel">Nama Nilai</label><input type="text" id="scanModalNilaiLabel" readonly></div>
@@ -195,8 +184,11 @@ input[type=number]{color-scheme:dark}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-// === FIREBASE INIT ===
+// =====================================================
+// === FIREBASE INIT (SAMA DENGAN PANEL ADMIN) ===
+// =====================================================
 const firebaseConfig = {
   apiKey: "AIzaSyD1BNQikImiyY2272QqRHOiGJy9DI3yzvk",
   authDomain: "scan-tik.firebaseapp.com",
@@ -220,7 +212,9 @@ function setSyncStatus(ok, text) {
     txt.textContent = text;
 }
 
+// =====================================================
 // === STATE ===
+// =====================================================
 let dataList = [], nilaiHeaders = [], nilaiValues = {};
 let scanNilaiActiveHeaderId = null;
 let pendingScanNilai = { userId: null, headerId: null };
@@ -246,7 +240,7 @@ function startRealtimeListeners() {
     db.collection(COL_USERS).onSnapshot(snap => {
         dataList = [];
         snap.forEach(d => dataList.push(d.data()));
-        updateScanSessionInfo();
+        refreshScanNilaiHeaderOptions();
         setSyncStatus(true, 'Tersinkron • ' + dataList.length + ' pengguna');
     }, err => { setSyncStatus(false, 'Gagal memuat users: ' + err.message); });
 
@@ -259,15 +253,17 @@ function startRealtimeListeners() {
     db.collection(COL_NILAI_VALUES).onSnapshot(snap => {
         nilaiValues = {};
         snap.forEach(d => { nilaiValues[d.id] = d.data() || {}; });
-        updateScanSessionInfo();
+        refreshScanNilaiHeaderOptions();
     });
 }
+
+startRealtimeListeners();
 
 // === SCAN QR KAMERA — INPUT NILAI ===
 function refreshScanNilaiHeaderOptions() {
     const sel = document.getElementById('scanNilaiHeaderSelect'); if (!sel) return;
     const cur = scanNilaiActiveHeaderId || sel.value;
-    if (!nilaiHeaders.length) { sel.innerHTML = '<option value="">-- Belum ada nama nilai, tambahkan di Panel Nilai --</option>'; scanNilaiActiveHeaderId = null; updateScanSessionInfo(); return; }
+    if (!nilaiHeaders.length) { sel.innerHTML = '<option value="">-- Belum ada nama nilai, tambahkan di Panel Admin --</option>'; scanNilaiActiveHeaderId = null; updateScanSessionInfo(); return; }
     sel.innerHTML = nilaiHeaders.map(h => '<option value="' + esc(h.id) + '">' + esc(h.nama) + '</option>').join('');
     if (cur && nilaiHeaders.some(h => h.id === cur)) { sel.value = cur; scanNilaiActiveHeaderId = cur; }
     else { scanNilaiActiveHeaderId = nilaiHeaders[0].id; sel.value = scanNilaiActiveHeaderId; }
@@ -355,8 +351,8 @@ document.getElementById('inputNilaiScanModal').addEventListener('click', e => { 
 document.getElementById('scanModalNilaiValue').addEventListener('keydown', e => { if (e.key === 'Enter') simpanNilaiDariScan(); });
 document.getElementById('scanModalNilaiValue').addEventListener('input', () => { document.getElementById('scanModalError').style.display = 'none'; });
 
-// === INIT ===
-startRealtimeListeners();
+// Stop kamera saat halaman ditutup
+window.addEventListener('beforeunload', () => { if (scanKameraRunning) stopScanKamera(); });
 </script>
 </body>
 </html>
